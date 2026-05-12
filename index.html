@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Cars For Rent GH</title>
+        <!-- Link To CSS -->
+        <link rel="stylesheet" href="styles.css">
+        <!-- Box Icons -->
+        <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+        
+        <style>
+            
+            /* Google Fonts */
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+    *{
+        font-family: 'Poppins', sans-serif;
+        margin: 0;
+        padding: 0;
+        scroll-padding-top: 1rem;
+        scroll-behavior: smooth;
+        list-style: none;
+        text-decoration: none;
+        box-sizing: border-box;
+    }
+    /* variables */
+    :root{
+        --margin-color:#ff0000;
+        --text-color: #121112;
+        --bg-color:white;
+    }
+    /*Custom scroll bar*/
+    html::-webkit-scrollbar-thumb{
+        border-radius: 5rem;
+        background: var(--text-color);
+    }
+    section {
+        padding: 4rem 0 2rem;
+    }
+    img{
+        width: 100%;
+    }
+    body{
+        color: var(--text-color);
+    }
+    .container{
+        max-width: 1068px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .header{
+        display: block;
+        width: 100%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 100;
+    }
+    header.shadow{
+        background: var(--bg-color);
+        box-shadow: 4px 4px 20px rgba(15 54 55 / 10%);
+        transition: 0.5s ease;
+    }
+    header.shadow #search-icon{
+        color: var(--text-color);
+    }
+    .nav{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 35px;
+    }
+
+    
+    .logo{
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--text-color);
+    }
+    .logo span{
+        color: var(--margin-color);
+    }
+    .navbar{
+        display: flex;
+        column-gap: 2rem;
+    }
+    .navbar a{
+        color: var(--text-color);
+        font-size: 1rem;
+        text-transform: uppercase;
+        font-weight: 500;
+    }
+    .navbar a:hover, 
+    .navbar .active{
+        color: var(--margin-color);
+        border-bottom: 3px solid var(--margin-color);
+    }
+    #search-icon {
+        font-size: 24px;
+        cursor: pointer;
+        color: var(--margin-color);
+    }
+    .search-box {
+        position: absolute;
+        top: 110%;
+        right: 35px;
+        background: var(--bg-color);
+        box-shadow: 4px 4px 20px rgb(15 54 55 / 10%);
+        border: 1px solid var(--margin-color);
+        border-radius: 0.5rem;
+        clip-path: circle(0% at 100% 0%);
+        transition: clip-path 0.4s;
+    }
+    .search-box.active {
+        clip-path: circle(144% at 100% 0%);
+    }
+    .search-box input {
+        width: 100%;
+        padding: 20px;
+        border: none;
+        outline: none;
+        background: transparent;
+        font-size: 1rem;
+    }
+    .home{
+        max-width: 1300px;
+        margin: auto;
+        width: 100%;
+        min-height: 640px;
+        display: flex;
+        align-items: center;
+        background: url(assets/images/car.jpeg);
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center left;
+    }
+    .home-text{
+        padding-left: 100px;
+    }
+    .home-text h1{
+        font-size: 2.4rem;
+        color: #fff;
+    }
+    .home-text span{
+        color: var(--margin-color);
+    }
+    .need{
+        color: whitesmoke;
+    }
+    .btn{
+        padding: 9px 20px;
+        background: var(--margin-color);
+        color: var(--bg-color);
+        font-weight: 400;
+    }
+    .btn:hover{
+        background: #f10f87;
+    }
+    .heading{
+        text-align: center;
+    }
+    .heading span{
+        font-weight: 500;
+        color: var(--margin-color);
+    }
+    .heading p {
+        font-size: 0.938rem;
+        font-weight: 300;
+    }
+    
+    
+    .featured-car .title-wrapper{
+display: flex;
+flex-wrap: wrap;
+justify-content: space-between;
+align-items: center;
+gap: 10px 15px;
+margin-bottom: 30px;
+}
+.featured-car-link{
+display: flex;
+align-items: center;
+gap: 10px 15px;
+color: var(red);
+font-size: larger;
+}
+.featured-car-link span{transition: var(#fff);}
+
+.featured-car-link span:is(:hover, :focus) {color: var(#fff);}
+    
+.featured-car-link ion-icon{
+margin-top: 3px;
+transition: var(--margin-color);
+}
+.featured-car-link:is(:hover, :focus) ion-icon{ color: var(--margin-color);}
+    .logo{
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--text-color);
+    }
+    .featured-car-list{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+    }
+    .featured-car-card{
+        background: #e7e7e7;
+        border: 1px solid #fff;
+        border-radius: black;
+        padding: 10px;
+        box-shadow: slategray;
+        width: 35%;
+    }
+    .featured-car-card .card-banner{
+        background: hsla(0, 0%, 0%, 0.2);
+        aspect-ratio: 3/2;
+        border-radius: black;
+        overflow: hidden;
+    }
+    .featured-car-card .card-banner > img{
+    height: 100%;
+    object-fit: cover ;
+    }
+    .featured-car-card .card-content{
+        padding: 20px 10px 10px;
+    }
+    .featured-car-card .card-title-wrapper{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 15px;
+    }
+    .featured-car-card .car-title{width: calc(100% - 60px);}
+    .featured-car-card .car-title > a{
+            color: inherit;
+            width: 100%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+    }
+    .featured-car-card .car-title > a:is(:hover, :focus){color: var(--margin-color);}
+    .featured-car-card .year{
+        font-family: 'Courier New', Courier, monospace;
+        font-size: larger;
+        font-weight: 100;
+        padding: 3px 12px;
+        border: 2px dashed hsla(204, 91%, 53%, 0.4);
+    }
+    .featured-car-card .card-list{
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 15px;
+        border-bottom: 15px;
+        border-bottom: 1px solid hsla(0, 0%, 0%, 0.1);
+        margin-bottom: 15px;
+    }
+    .featured-car-card .card-list-item{
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .featured-car-card .card-list-item ion-icon {
+        font-size: 20px;
+        color: var(--margin-color);
+        --ionicon-stoke-width:38px;
+    }
+    .featured-car-card .card-item-text{
+        color: #fff;
+        font-size: larger;
+    }
+    .featured-car-card .card-price-wrapper{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+    }
+    .featured-car-card .card-price{
+        font-family: 'Courier New', Courier, monospace;
+        font-size: larger;
+        color: #121112;
+    }
+    .featured-car-card .card-price strong{
+        font-size: larger;
+        font-weight: 100;
+    }
+    .featured-car-card .btn:last-child{
+        --height:36px;
+        min-width: 100%;
+    }
+    .featured-car-card .fav-btn{
+        --background: var(--margin-color);
+        --color: var(--margin-color);
+        --height:36px;
+        --width: 36px;
+        --shadow-2: none;
+    }
+    .featured-car-card .fav-btn ion-icon{font-size: 18px;}
+    .featured-car-card .fav-btn :is(:hover, :focus) {
+        --background-color: lavenderblush;
+        --color: light; 
+    }
+    
+    
+    .about {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1.5rem;
+    }
+    .about-img{
+        flex: 1 1 21rem;
+    }
+    .about-text{
+        flex: 1 1 15rem;
+    }
+    .about-text span{
+        font-weight: 500;
+        color: var(--margin-color);
+    }
+    .about-text h2{
+        font-size: 1.7rem;
+    }
+    .about-text p{
+        font-size: 0.938rem;
+        margin: 0.5rem 0 1.4rem;
+    }
+
+    .get-start .section-title {
+margin-bottom: 20px;
+font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+}
+
+.get-start-list {
+display: flex;
+gap: 10px;
+}
+.get-start-card {
+background: white;
+padding: 20px;
+border-radius:var(--radius-18);
+border: 0.5px solid gray;
+transition: transition;
+}
+
+.get-start-card:hover{
+background: aliceblue;
+box-shadow: shadow-1;
+
+}
+
+.get-start-card .card-icon {
+background: var(--icon-card-bg, var(--columnia-blue));
+color: var(--icon-card-color, var(--carolina-blue));
+height: 50px;
+width: 50px;
+display: grid;
+place-items: center;
+border-radius: var(--radius-14);
+margin-bottom: 20px;
+}
+
+
+.get-start-card .card-icon ion-icon {
+font-size: 24px;
+--ionicon-stroke-width: 41px;
+}
+.get-start-card .icon-1 {
+background: papayawhip;
+color: palevioletred;
+}
+
+.get-start-card .icon-2 {
+background:papayawhip ;
+--icon-card-color: seagreen;
+}
+
+
+.get-start-card .icon-3 {
+--icon-card-bg: papayawhip;
+color: slateblue;
+}
+
+.get-start-card .icon-4 {
+--icon-card-bg: papayawhip;
+color: rgb(121, 16, 121);
+}
+
+.get-start-card .card-title{
+color: var(--space-cadet);
+font-family: var(--ff-nunito);
+font-weight: var(--fw-400);
+margin-bottom: 15px;
+}
+
+.get-start-card .card-text{color: var(--independence);}
+.get-start-card .card-link{
+position: relative;
+color: var(carolina-blue);
+width: max-content;
+text-decoration: underline; 
+}
+.get-start-card .card-link::before{
+content: "";
+position: absolute;
+bottom: 0;
+left: 0;
+width: 2px;
+background: rgba(137, 43, 226, 0.477);
+transition: var(--transition);
+animation-fill-mode: forwards;
+
+}
+
+
+
+    .blog-container{
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+        margin-top: 2rem;
+    }
+    .blog-container .box{
+        flex: 1 1 13rem;
+        padding: 20px;
+    }
+    .blog-container .box:hover{
+        background: #fff;
+    }
+    .blog-container .box span{
+        font-size: 0.8rem;
+        color: var(--margin-color);
+    }
+    .blog-container h3{
+        font-size: 1.2rem;
+    }
+    .blog-container .box p{
+        font-size: 0.938rem;
+        margin: 4px 0;
+    }
+    .blog-container .box .blog-btn{
+        display: flex;
+        align-items: center;
+        column-gap: 4px;
+        color: var(--text-color);
+    }
+    .blog-container .box .blog-btn .bx{
+        font-size: 20px;               
+    }
+    .blog-container .box .blog-btn:hover{
+        color: var(--margin-color);
+        column-gap: 0.7rem;
+        transition: 0.4s;
+    }
+
+    .footer{
+        background: var(--text-color);
+        color: #f6f6f6;
+        border-top: 2px solid var(--margin-color);
+    }
+    .footer-container{
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+    }
+    .footer-container .logo{
+        color: var(--bg-color);
+        margin-bottom: 1rem;
+    }
+    .footer-container .footer-box{
+        display: flex;
+        flex-direction: column;
+    }
+    .social {
+        display: flex;
+        align-items: center
+    }
+    .social a{
+        font-size: 24px;
+        color: var(--bg-color);
+        margin-left: 1rem;
+    }
+    .social a:hover{
+        color: var(--margin-color);
+    }
+    .footer-box h3{
+        font-size: 1.1rem;
+        font-weight: 400;
+        margin-bottom: 1rem;
+    }
+    .footer-box a,
+    .footer-box p{
+        color: #818181;
+        margin-bottom: 10px;
+    }
+    .footer-box a:hover{
+        color: var(--margin-color);
+    }
+    .copyright{
+        padding: 20px;
+        text-align: center;
+        color: var(--bg-color);
+        background: var(--text-color);
+    }
+   /*Making Responsive*/
+   @media(max-width: 1080px){
+        .container{
+            margin-left: 1rem;
+            margin-right: 1rem;
+        }
+    }
+    @media(max-width:991px){
+        .nav {
+            padding: 15px 20px;
+        }
+        section {
+            padding: 3rem 0 1rem;
+        }
+    .home-text{
+        padding-left: 2rem;
+    }
+    .home-text h1{
+        font-size: 2.1rem;
+    }
+}
+@media (max-width: 920px) {
+#search-icon {
+    color:var(--text-color);
+}
+}
+@media (max-width: 768px) {
+search-box input { 
+padding: 15px;
+}
+.nav{
+padding:10px 0;
+}
+#menu-icon{
+display: initial;
+}
+.navbar{
+position: absolute;
+top: 100%;
+right: 0;
+left: 0;
+display: flex;
+flex-direction: column;
+background: var(--bg-color);
+row-gap: 0.5rem;
+text-align: center;
+box-shadow: 4px 4px 20px rgb(15 54 55 / 20%);
+clip-path: circle(0% at 0% 0%);
+transition: 0.6s;
+}
+.navbar a {
+display: block;
+padding: 15px;
+}
+.navbar a:hover,
+.navbar a:active {
+border-bottom: none;
+background: var(--margin-color);
+color: var(--bg-color);
+}
+.navbar .active{
+clip-path: circle(144% at 0% 0%);
+}
+.blog-container .box{
+padding: 4px;
+}
+}
+@media(max-width:727px){
+.heading span{
+    font-size: 0.9rem;
+}
+.heading h2{
+    font-size: 1.4rem;
+}
+.about{
+    flex-direction: column-reverse;
+}
+.about-text{
+    text-align: center;
+}
+.about-text h2{
+    font-size: 1.4rem;
+}
+}
+@media (max-width: 607px){
+    .footer-container{
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+}
+@media(max-width:360px){
+.search-box input{
+    padding: 11px;
+}
+.home{
+    min-height: 500px;
+}
+.home-text h1{
+    font-size: 2rem;
+}
+.home-text p br{
+    display: contents;
+}
+}
+        </style>
+    </head>
+    <body>
+        <!-- Navbar -->
+        <header class="header">
+            <!-- Navbar container -->
+            <div class="nav container">
+                <!-- Menu Icon -->
+               <header> <div class="menu-icon" id="menu-icon" type="hidden">
+            &#9776; <!-- Unicode character for menu icon (three horizontal bars) -->
+        </div> <link rel="stylesheet" href="help.css">
+        
+            
+        </header>
+                    <div class="popup" id="popup">
+        <div class="popup-content">
+            <span class="close" id="close">&times;</span>
+            <nav>
+                <ul>
+                    <li><a href="log.html">Login</a>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#help">Help</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+   
+
+                <!-- Logo -->
+                <a href="#" class="logo">Cars<span>For</span><span>Rent</span><span>GH</span></a>
+                <!-- Nav List -->
+                <ul class="navbar">
+                    <li><a id="homel" onclick="hcont()" href="#home" class="disabe">Home</a></li>
+                    <li><a id="carsl" onclick="ccont()" href="#cars"  class="disabled">Cars</a></li>
+                    <li><a id="aboutl" onclick="acont()" href="#about" class="disabled">About</a></li>  
+                    <li><a id="helpl" onclick="hecont()" href="#help"  class="disabled">Help</a></li>
+                    <li><a id="ourblogl" onclick="ocont()" href="#our blog" class="disabled">Our Blog</a></li>
+                </ul>
+                <div id="login-btn">
+                    <a href="log.html" class="btn">login</a>
+                    <i class="far fa-user"></i>
+                </div>
+                <!-- Search Icon -->
+                <i class='bx bx-search' id="search-icon"></i>
+                <!-- Search Box -->
+                <div class="search-box">
+                    <input type="search" placeholder="Search here...">
+                </div>
+            </div>
+        </header>
+        <!-- Home -->
+        <section class="home" id="home">
+            <div class="home-text">
+                <h1>Just A Button <br>And There Will <br> Be A  <span>Car</span> At Your Disposal<br></h1><p class="need">Need a Car?</p><br>
+                
+                <!-- Home Button-->
+                <a href="book.html" class="btn", class="hover">Book Now</a>
+            </div>
+        </section>
+
+
+     <!--featured cars-->
+     <section class="cars" id="cars"> 
+
+             <div class="container">
+              <div class="title-wrapper">
+               <h2 class="h2 section-title">Featured cars</h2>
+               <a href="#" class="featured-car-link">
+                 <span>View more</span>
+              <ion-icon name="arrow-forward-outline"></ion-icon>
+            </a>
+        </div>
+        <ul class="featured-car-list">
+               <li>
+                <div class="featured-car-card">
+                    <figure class="car-banner">
+                    <img src="rav42.avif" alt="Toyota RAV4 2021" loading="lazy" width="440" height="300" class="w-10">
+                    </figure>
+                    <div class="card-content">
+                    <div class="card-title-wrapper">
+                    <h3 class="h3 card-title">
+                    <a href="#">Toyota RAV4</a></h3> 
+
+                    <data class="year" value="2021">2021</data>
+                </div>
+                        <ul class="card-list">
+                            <li class="card-list-item">
+                                <ion-icon name="people-outline"></ion-icon>
+
+                                <span class="card item-text">4 People</span>
+                            </li>
+                            <li class="card-list-item">
+                                <ion-icon name="flash-outline"></ion-icon>
+
+                                <span class="card item-text">Hybrid</span>
+                            </li>
+                            <li class="card-list-item">
+                                <ion-icon name="speedometer-outline"></ion-icon>
+
+                                <span class="card item-text">6.1km / 1-litre</span>
+                            </li>
+                            <li class="card-list-item">
+                                <ion-icon name="hardware-chip-outline"></ion-icon>
+
+                                <span class="card item-text">Automatic</span>
+                            </li>
+                        </ul>
+                        <div class="card-price-wrapper">
+                            <p class="card-price">
+                                <strong>$440</strong> / month
+                      </p>
+                                <button class="btn fav-btn" aria-label="Add to favourite list">
+                                    <ion-icon name="heart-outline"></ion-icon>
+                                </button>
+                          <a href="car.html"><button class="btn">Rent now</button></a>
+                        </div>
+                    </div>
+                </div>
+            </li>
+
+        </ul>
+    </div>
+
+
+<div class="car3" id="car4">
+    <div class="container">
+        <div class="title-wrapper">
+            <a href="#" class="featured-car-link">
+                
+
+                <ion-icon name="arrow-forward-outline"></ion-icon>
+
+            </a>
+        </div>
+
+        <ul class="featured-car-list">
+            <li>
+                <div class="featured-car-card">
+
+                    <figure class="car-banner">
+                        <img src="bmw32.jpg" alt="BMW 3 Series 2019" loading="lazy" width="440" height="300" class="w-10">
+                    </figure>
+                        <div class="card-content">
+                        <div class="card-title-wrapper">
+                            <h3 class="h3 card-title">
+                               <a href="#">BMW 3 Series 2019</a>
+                            </h3>
+
+                            <data class="year" value="2021">2019</data>
+                        </div>
+                        <ul class="card-list">
+                            <li class="card-list-item">
+                                <ion-icon name="people-outline"></ion-icon>
+
+                                <span class="card item-text">4 People</span>
+                            </li>
+                            <li class="card-list-item">
+                                <ion-icon name="flash-outline"></ion-icon>
+
+                                <span class="card item-text">Gasoline</span>
+                            </li>
+                            <li class="card-list-item">
+                                <ion-icon name="speedometer-outline"></ion-icon>
+
+                                <span class="card item-text">8.2km/ 1-litre</span>
+                            </li>
+                            <li class="card-list-item">
+                                <ion-icon name="hardware-chip-outline"></ion-icon>
+
+                                <span class="card item-text">Automatic</span>
+                            </li>
+                        </ul>
+                        <div class="card-price-wrapper">
+                            <p class="card-price">
+                                <strong>$350</strong> / month
+                      </p>
+                                <button class="btn fav-btn" aria-label="Add to favourite list">
+                                    <ion-icon name="heart-outline"></ion-icon>
+                                </button>
+                          <a href="car.html"><button class="btn">Rent now</button></a>
+                        </div>
+                    </div>
+                </div>
+            </li>
+
+        </ul>
+    </div>
+    
+    
+             <div class="container">
+            <div class="title-wrapper">
+                <a href="#" class="featured-car-link">
+                    
+    
+                    <ion-icon name="arrow-forward-outline"></ion-icon>
+    
+                </a>
+            </div>
+    
+            <ul class="featured-car-list">
+                <li>
+                    <div class="featured-car-card">
+    
+                        <figure class="car-banner">
+                            <img src="volk1.jpg" alt="Volkswagen T-Cross 2020" loading="lazy" width="440" height="300" class="w-10">
+                        </figure>
+                            <div class="card-content">
+                            <div class="card-title-wrapper">
+                                <h3 class="h3 card-title">
+                                   <a href="#">Volkswagen T-Cross 2020</a>
+                                </h3>
+    
+                                <data class="year" value="2021">2020</data>
+                            </div>
+                            <ul class="card-list">
+                                <li class="card-list-item">
+                                    <ion-icon name="people-outline"></ion-icon>
+    
+                                    <span class="card item-text">4 People</span>
+                                </li>
+                                <li class="card-list-item">
+                                    <ion-icon name="flash-outline"></ion-icon>
+    
+                                </li>
+                                <li class="card-list-item">
+                                    <ion-icon name="speedometer-outline"></ion-icon>
+    
+                                    <span class="card item-text">5.3km / 1-litre</span>
+                                </li>
+                                <li class="card-list-item">
+                                    <ion-icon name="hardware-chip-outline"></ion-icon>
+    
+                                    <span class="card item-text">Automatic</span>
+                                </li>
+                            </ul>
+                            <div class="card-price-wrapper">
+                                <p class="card-price">
+                                    <strong>$400</strong> / month
+                          </p>
+                                    <button class="btn fav-btn" aria-label="Add to favourite list">
+                                        <ion-icon name="heart-outline"></ion-icon>
+                                    </button>
+                              <a href="car.html"><button class="btn">Rent now</button></a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+    
+            </ul>
+        </div>
+
+    
+        
+            <div class="container">
+                <div class="title-wrapper">
+                    <a href="#" class="featured-car-link">
+                    
+        
+                        <ion-icon name="arrow-forward-outline"></ion-icon>
+        
+                    </a>
+                </div>
+        
+                <ul class="featured-car-list">
+                    <li>
+                        <div class="featured-car-card">
+        
+                            <figure class="car-banner">
+                                <img src="cadi1.jpg" alt="Cadillac Escalade 2020" loading="lazy" width="440" height="300" class="w-10">
+                            </figure>
+                                <div class="card-content">
+                                <div class="card-title-wrapper">
+                                    <h3 class="h3 card-title">
+                                       <a href="#">Cadillac Escalade 2020</a>
+                                    </h3>
+        
+                                    <data class="year" value="2021">2020</data>
+                                </div>
+                                <ul class="card-list">
+                                    <li class="card-list-item">
+                                        <ion-icon name="people-outline"></ion-icon>
+        
+                                        <span class="card item-text">4 People</span>
+                                    </li>
+                                    <li class="card-list-item">
+                                        <ion-icon name="flash-outline"></ion-icon>
+        
+                                    
+                                    </li>
+                                    <li class="card-list-item">
+                                        <ion-icon name="speedometer-outline"></ion-icon>
+        
+                                        <span class="card item-text">7.7km / 1-litre</span>
+                                    </li>
+                                    <li class="card-list-item">
+                                        <ion-icon name="hardware-chip-outline"></ion-icon>
+        
+                                        <span class="card item-text">Automatic</span>
+                                    </li>
+                                </ul>
+                                <div class="card-price-wrapper">
+                                    <p class="card-price">
+                                        <strong>$620</strong> / month
+                              </p>
+                                        <button class="btn fav-btn" aria-label="Add to favourite list">
+                                            <ion-icon name="heart-outline"></ion-icon>
+                                        </button>
+                                  <a href="car.html"><button class="btn">Rent now</button></a>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+        
+                </ul>
+            </div>
+        
+
+    
+                <div class="container">
+                    <div class="title-wrapper">
+                    
+                        <a href="#" class="featured-car-link">
+                        
+            
+                            <ion-icon name="arrow-forward-outline"></ion-icon>
+            
+                        </a>
+                    </div>
+            
+                    <ul class="featured-car-list">
+                        <li>
+                            <div class="featured-car-card">
+            
+                                <figure class="car-banner">
+                                    <img src="bmw4gti5.jpeg" alt="BMW 4 SERIES GTI 2021" loading="lazy" width="440" height="300" class="w-10">
+                                </figure>
+                                    <div class="card-content">
+                                    <div class="card-title-wrapper">
+                                        <h3 class="h3 card-title">
+                                           <a href="#">BMW 4 SERIES GTI 2021</a>
+                                        </h3>
+            
+                                        <data class="year" value="2021">2021</data>
+                                    </div>
+                                    <ul class="card-list">
+                                        <li class="card-list-item">
+                                            <ion-icon name="people-outline"></ion-icon>
+            
+                                            <span class="card item-text">4 People</span>
+                                        </li>
+                                        <li class="card-list-item">
+                                            <ion-icon name="flash-outline"></ion-icon>
+            
+                                        
+                                        </li>
+                                        <li class="card-list-item">
+                                            <ion-icon name="speedometer-outline"></ion-icon>
+            
+                                            <span class="card item-text">7.6km / 1-litre</span>
+                                        </li>
+                                        <li class="card-list-item">
+                                            <ion-icon name="hardware-chip-outline"></ion-icon>
+            
+                                            <span class="card item-text">Automatic</span>
+                                        </li>
+                                    </ul>
+                                    <div class="card-price-wrapper">
+                                        <p class="card-price">
+                                            <strong>$530</strong> / month
+                                  </p>
+                                            <button class="btn fav-btn" aria-label="Add to favourite list">
+                                                <ion-icon name="heart-outline"></ion-icon>
+                                            </button>
+                                      <a href="car.html"><button class="btn">Rent now</button></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+            
+                    </ul>
+                </div>
+                
+            
+                <div class="container">
+                    <div class="title-wrapper">
+                    
+                        <a href="#" class="featured-car-link">
+                        
+            
+                            <ion-icon name="arrow-forward-outline"></ion-icon>
+            
+                        </a>
+                    </div>
+            
+                    <ul class="featured-car-list">
+                        <li>
+                            <div class="featured-car-card">
+            
+                                <figure class="car-banner">
+                                    <img src="bmw45.webp" alt="BMW 4 SERIES 2019" loading="lazy" width="440" height="300" class="w-10">
+                                </figure>
+                                    <div class="card-content">
+                                    <div class="card-title-wrapper">
+                                        <h3 class="h3 card-title">
+                                           <a href="#">BMW 4 SERIES 2019</a>
+                                        </h3>
+            
+                                        <data class="year" value="2021">2019</data>
+                                    </div>
+                                    <ul class="card-list">
+                                        <li class="card-list-item">
+                                            <ion-icon name="people-outline"></ion-icon>
+            
+                                            <span class="card item-text">4 People</span>
+                                        </li>
+                                        <li class="card-list-item">
+                                            <ion-icon name="flash-outline"></ion-icon>
+            
+                                        
+                                        </li>
+                                        <li class="card-list-item">
+                                            <ion-icon name="speedometer-outline"></ion-icon>
+            
+                                            <span class="card item-text">7.2km / 1-litre</span>
+                                        </li>
+                                        <li class="card-list-item">
+                                            <ion-icon name="hardware-chip-outline"></ion-icon>
+            
+                                            <span class="card item-text">Automatic</span>
+                                        </li>
+                                    </ul>
+                                    <div class="card-price-wrapper">
+                                        <p class="card-price">
+                                            <strong>$490</strong> / month
+                                  </p>
+                                            <button class="btn fav-btn" aria-label="Add to favourite list">
+                                                <ion-icon name="heart-outline"></ion-icon>
+                                            </button>
+                                      <a href="car.html"><button class="btn">Rent now</button></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+            
+                    </ul>
+                </div>
+             </section>
+
+
+        <!-- About -->
+        <section class="about container" id="about">
+            <div class="about-img">
+                <img src="assets/images/2023-Audi-RS4-Competition-Plus-001-1080.jpg" alt="About Us">
+            </div>
+            <div class="about-text">
+                <span>About Us<br></span>
+                <h2>Cheap Prices With <br>Quality Cars</h2>
+                <p>Click below to accept the Terms and Conditions.</p>
+                <!-- About Button-->
+                <a href="read.html" class="btn">Read More</a>
+            </div>
+        </section>
+     
+        <!--Help-->
+        <section class="section get-start" id="help">
+            <div class="container">
+                <h2 class="h2 section-title">Get Started</h2>
+                <ul class="get-start-list">
+                    <li>
+                        <div class="get-start-card">
+                            <div class="card-icon icon-1">
+                                <ion-icon name="person-add-outline"></ion-icon>
+                            </div>
+
+                            <h3 class="card-title">Create a profile</h3>
+                            <p class="card-text">
+                                You want to brag about your luxurious,car Click on the link below to create a profile
+                            </p>
+
+                            <a href="log.html" class="card-link">Get started</a>
+
+                        </div>
+                    </li>
+
+                     <li>
+                        <div class="get-start-card">
+                            <div class="card-icon icon-2">
+                                <ion-icon name="car-outline"></ion-icon>
+                            </div>
+
+                            <h3 class="card-title">Tell us what car you want</h3>
+                            <p class="card-text">
+                                Various versions have evolved over the years, sometimes with different names and sometimes with different attributes.  <a href="car.html">Click here to see your cars.</a>
+                            </p>
+
+
+                        </div>
+                    </li>
+
+                    <li>
+                        <div class="get-start-card">
+                            <div class="card-icon icon-3">
+                                <ion-icon name="man-outline"></ion-icon>
+                            </div>
+
+                            <h3 class="card-title">Match with the seller</h3>
+                            <p class="card-text">
+                                Here's where you can accomplish your dream. <a href="book.html">Book now and live the dream</a>
+                            </p>
+
+
+                        </div>
+                    </li>
+
+                    <li>
+                        <div class="get-start-card">
+                            <div class="card-icon icon-4">
+                                <ion-icon name="card-outline"></ion-icon>
+                            </div>
+
+                            <h3 class="card-title">Make a deal</h3>
+                            <p class="card-text">
+                                Connect with us and rent a car always, your number rental website.
+                            </p>
+
+
+                        </div>
+                    </li>
+
+                </ul>
+            </div>
+        </section>
+        <!-- Blog -->
+        <section class="our blog container" id="our blog">
+            <div class="heading">
+                <span>Blog & News</span>
+                <h2>Latest <span>News</span> and Updates</h2>
+                <p>Stay updated with our latest news and updates</p>
+            </div>
+            <div class="blog-container container">
+                <div class="box">
+                    <img src="assets/images/discount.jpg" alt="Our blog">
+                    <span>Oct 14 2024 - Mar 14 2025</span>
+                    <h3>Reduced Prices For Y'all</h3>
+                    <p>Halloween will be more spooky with our <b>15%Discount</b> Hurry before its tooo late!</p>
+                    <a href="#" class="blog-btn">Learn More<i class='bx bx-right-arrow-alt'></i></a>
+                </div>
+                <div class="box">
+                    <img src="assets/images/credit.png" alt="">
+                    <span>Everyday</span>
+                    <h3>NO MONEY NO CAR</h3>
+                    <p>Starting on the 3rd of August, come with your money, go with a car.</p>
+                    <a href="#" class="blog-btn">Learn More<i class='bx bx-right-arrow-alt'></i></a>
+                </div>
+                <div class="box">
+                    <img src="assets/images/now.png" alt="">
+                    <span>This Fall</span>
+                    <h3>IT'S INNN!!</h3>
+                    <p>You can rent your fast cars here. From Urus to Chiron. Available <b>NOW!</b></p>
+                    <a href="#" class="blog-btn">Learn More<i class='bx bx-right-arrow-alt'></i></a>
+                </div>
+                <div class="box">
+                    <img src="assets/images/restock.jpg" alt="">
+                    <span>Jan 2025</span>
+                    <h3>Get New <b>FRESH-OFF-THE-BOAT</b> Rides</h3>
+                    <p>Restocking with your dream cars on New Year's. ARE YOU READY???!!</p>
+                    <a href="#" class="blog-btn">Learn More<i class='bx bx-right-arrow-alt'></i></a>
+                </div>
+               
+               
+            
+        </section>
+        <!-- Footer -->
+     <section class="footer">
+        <div class="footer-container container">
+            <div class="footer-box"></div>
+            <a href="#" class="logo">Cars<span>ForRentGH</span></a>
+            <div class="social">
+                <a href="http://www.facebook.com"><i class='bx bxl-facebook' ></i></a>
+                <a href="http://www.x.com"><i class='bx bxl-twitter' ></i></a>
+                <a href="http://www.instagram.com"><i class='bx bxl-instagram' ></i></a>
+                <a href="http://www.youtube.com"><i class='bx bxl-youtube' ></i></a>
+            </div>
+            <div class="footer-box">
+                <h3>Page</h3>
+                <a href="#">Home</a>
+                <a href="#">Cars</a>
+                <a href="#">About</a>
+                
+            </div>
+            <div class="footer-box">
+                <h3>Legal</h3>
+                <a href="read.html">Privacy</a>
+                <a href="read.html">Refund Policy</a>
+                <a href="read.html">Cookie Policy</a>
+            </div>
+            <div class="footer-box">
+                <h3>Contact</h3>
+                <p>Ghana</p>
+                <p>United States</p>
+                <p>Germany</p>
+            </div>
+        </div>
+        <!--Copyright-->
+       <p>&#169; group27 All Right Reserved</p>
+     </section>
+        <script>
+            let search = document.querySelector('.search-box');
+            document.querySelector('#search-icon').onclick = () => {
+                search.classList.toggle('active');
+            }
+            // Header
+            let header = document.querySelector('header');
+
+            window.addEventListener('scroll', () => {
+                header.classList.toggle('shadow', window.scrollY > 0 )});
+
+              
+                function hcont() {
+    //home link
+    var home = document.getElementById('homel');
+    home.setAttribute('class','active');
+    //cars link
+    var cars = document.getElementById('carsl');
+    cars.setAttribute('class','disabled');
+    //about link
+    var about = document.getElementById('aboutl');
+    about.setAttribute('class','disabled');
+    //help link
+    var help = document.getElementById('helpl');
+    help.setAttribute('class','disabled');
+    //blog link
+    var blog = document.getElementById('ourblogl');
+    blog.setAttribute('class','disabled');
+}
+ function ccont() {
+    //home link
+    var home = document.getElementById('homel');
+    home.setAttribute('class','disabled');
+    //cars link
+    var cars = document.getElementById('carsl');
+    cars.setAttribute('class','active');
+    //about link
+    var about = document.getElementById('aboutl');
+    about.setAttribute('class','disabled');
+    //help link
+    var help = document.getElementById('helpl');
+    help.setAttribute('class','disabled');
+    //blog link
+    var blog = document.getElementById('ourblogl');
+    blog.setAttribute('class','disabled');
+} function acont() {
+    //home link
+    var home = document.getElementById('homel');
+    home.setAttribute('class','disabled');
+    //cars link
+    var cars = document.getElementById('carsl');
+    cars.setAttribute('class','disabled');
+    //about link
+    var about = document.getElementById('aboutl');
+    about.setAttribute('class','active');
+    //help link
+    var help = document.getElementById('helpl');
+    help.setAttribute('class','disabled');
+    //blog link
+    var blog = document.getElementById('ourblogl');
+    blog.setAttribute('class','disabled');
+} function hecont() {
+    //home link
+    var home = document.getElementById('homel');
+    home.setAttribute('class','disabled');
+    //cars link
+    var cars = document.getElementById('carsl');
+    cars.setAttribute('class','disabled');
+    //about link
+    var about = document.getElementById('aboutl');
+    about.setAttribute('class','disabled');
+    //help link
+    var help = document.getElementById('helpl');
+    help.setAttribute('class','active');
+    //blog link
+    var blog = document.getElementById('ourblogl');
+    blog.setAttribute('class','disabled');
+} function ocont() {
+    //home link
+    var home = document.getElementById('homel');
+    home.setAttribute('class','disabled');
+    //cars link
+    var cars = document.getElementById('carsl');
+    cars.setAttribute('class','disabled');
+    //about link
+    var about = document.getElementById('aboutl');
+    about.setAttribute('class','disabled');
+    //help link
+    var help = document.getElementById('helpl');
+    help.setAttribute('class','disabled');
+    //blog link
+    var blog = document.getElementById('ourblogl');
+    blog.setAttribute('class','active');
+}
+        </script>
+        <script>  const menuIcon = document.getElementById('menu-icon');
+            const popup = document.getElementById('popup');
+            const close = document.getElementById('close');
+    
+            menuIcon.addEventListener('click', () => {
+                popup.style.display = 'block';
+            });
+    
+            close.addEventListener('click', () => {
+                popup.style.display = 'none';
+            });
+    
+            window.addEventListener('click', (event) => {
+                if (event.target == popup) {
+                    popup.style.display = 'none';
+                }
+            });</script> <script type="module" src="https://unpkg.com/ionicons@6.1.0/dist/ionicons/ionicons.esm.js"></script>
+        <script type="nomodule" src="https://unpkg.com/ionicons@6.1.0/dist/ionicons/ionicons.js"></script>
+    </body>
+</html>
